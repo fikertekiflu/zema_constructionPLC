@@ -663,23 +663,32 @@ export default function HomePage() {
 
       {/* 8. SERVICES STICKY REVEAL + LIST */}
       <section className="w-full">
-        <div className="section-reveal relative h-[180vh] bg-[#171715] flex flex-col items-center">
+        <div className="section-reveal relative h-[180vh] bg-[#dcdad7] flex flex-col items-center">
           <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
             <div className="section-reveal-image relative overflow-hidden bg-[#171715]">
               <img
                 src="/assets/vert-6.avif"
                 alt="Architectural interior photography"
-                className="w-full h-full object-cover brightness-[0.6]"
+                className="w-full h-full object-cover brightness-[0.65]"
               />
               <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-between text-[#f3f2ef] w-full">
-                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-white/75">
-                  Services
-                </h2>
+                <div className="flex items-start justify-between">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-white/80">
+                    Services
+                  </h2>
+                  <div className="w-[115px] h-[86px] overflow-hidden opacity-85 hidden md:block">
+                    <img
+                      src="/assets/template-default-image.avif"
+                      alt="Studio material detail"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 items-end gap-6">
                   <span className="section-reveal-word text-3xl md:text-5xl font-medium tracking-tight">
                     Architecture
                   </span>
-                  <span className="section-reveal-word font-mono text-xs uppercase tracking-[0.12em] text-white/80 md:text-center">
+                  <span className="section-reveal-word font-mono text-xs uppercase tracking-[0.12em] text-white/85 md:text-center">
                     interior / design
                   </span>
                   <span className="section-reveal-word text-3xl md:text-5xl font-medium tracking-tight md:text-right">
@@ -699,16 +708,16 @@ export default function HomePage() {
                   href={`/service/${service.slug}`}
                   className="group flex flex-col md:flex-row md:items-center justify-between py-6 md:py-7 px-2 hover:bg-[#cfcdc9]/45 transition-colors"
                 >
-                  <div className="flex items-baseline gap-6">
-                    <h3 className="text-2xl md:text-4xl font-medium tracking-tight text-[#171715] group-hover:translate-x-2 transition-transform duration-300">
+                  <div className="flex items-baseline gap-8">
+                    <h3 className="text-2xl md:text-[34px] font-medium tracking-tight text-[#171715] group-hover:translate-x-2 transition-transform duration-300">
                       {service.title}
                     </h3>
                     <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#7b7a73]">
                       {service.metric}
                     </span>
                   </div>
-                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#583939] mt-2 md:mt-0 opacity-70 group-hover:opacity-100">
-                    Explore →
+                  <span className="font-sans text-sm uppercase tracking-[0.04em] text-[#583939] mt-2 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {service.title} →
                   </span>
                 </Link>
               </li>
@@ -717,7 +726,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. TRUSTED PARTNERSHIPS */}
+      {/* 9. TRUSTED PARTNERSHIPS (Exact 3-col x 259px Halston grid) */}
       <section className="px-4 py-20 md:py-28">
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-16">
@@ -731,7 +740,7 @@ export default function HomePage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#171715]" />
                 Clients
               </span>
-              <h2 className="text-2xl md:text-3xl font-medium leading-snug text-[#171715]">
+              <h2 className="text-2xl md:text-[28px] font-medium leading-[1.25] text-[#171715]">
                 Collaborating with homeowners, developers, and residential
                 partners on architecture and interior projects.
               </h2>
@@ -747,20 +756,24 @@ export default function HomePage() {
             {PARTNERSHIPS.map((partner, index) => (
               <div
                 key={partner.name}
-                className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center border-t border-black/10 pt-4"
+                className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center"
               >
                 <div
-                  className={`flex items-center justify-center py-8 ${
-                    index % 2 === 1 ? "md:order-3" : ""
+                  className={`flex items-center justify-center h-[259px] ${
+                    index === 1 ? "md:order-3" : "md:order-1"
                   }`}
                 >
                   <img
                     src={partner.logo}
                     alt={`${partner.name} logo`}
-                    className="h-10 w-auto opacity-80"
+                    className="h-11 w-auto opacity-85"
                   />
                 </div>
-                <div className="parallax-wrap aspect-[16/9] overflow-hidden bg-[#cfcdc9] md:order-2">
+                <div
+                  className={`parallax-wrap h-[259px] overflow-hidden bg-[#cfcdc9] ${
+                    index === 1 ? "md:order-1" : "md:order-2"
+                  }`}
+                >
                   <img
                     src={partner.image}
                     alt={partner.name}
@@ -768,8 +781,8 @@ export default function HomePage() {
                   />
                 </div>
                 <div
-                  className={`flex items-center justify-center md:justify-start px-6 py-4 ${
-                    index % 2 === 1 ? "md:order-1" : "md:order-3"
+                  className={`flex items-center justify-center h-[259px] px-6 ${
+                    index === 1 ? "md:order-2" : "md:order-3"
                   }`}
                 >
                   <span className="text-lg md:text-xl font-medium text-[#171715]">
@@ -782,19 +795,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. FEATURED PROJECTS (Full Parallax Wrap) */}
-      <section className="w-full space-y-12 py-8">
+      {/* 10. FEATURED PROJECTS (Full-bleed 100vw x 95vh stacked seamlessly) */}
+      <section className="w-full">
         {PROJECTS.slice(0, 2).map((project) => (
           <div
             key={project.slug}
-            className="full-parallax-wrap relative w-full h-[82vh] min-h-[540px] overflow-hidden bg-[#171715]"
+            className="full-parallax-wrap relative w-full h-[92vh] min-h-[580px] overflow-hidden bg-[#171715]"
           >
             <img
               src={project.image}
               alt={project.title}
-              className="full-parallax-image w-full h-full object-cover brightness-[0.75]"
+              className="full-parallax-image w-full h-full object-cover brightness-[0.78]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
             <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-[#f3f2ef] w-full">
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
@@ -806,7 +819,7 @@ export default function HomePage() {
                     <h2 className="text-3xl md:text-5xl font-medium tracking-tight group-hover:underline underline-offset-8">
                       {project.title}
                     </h2>
-                    <span className="w-10 h-10 rounded-full border border-white/40 flex items-center justify-center group-hover:bg-white group-hover:text-[#171715] transition-colors">
+                    <span className="w-8 h-8 rounded-full border border-white/45 flex items-center justify-center group-hover:bg-white group-hover:text-[#171715] transition-colors">
                       <Plus className="w-4 h-4" />
                     </span>
                   </Link>
@@ -836,7 +849,7 @@ export default function HomePage() {
           <h2 className="text-3xl md:text-5xl font-medium tracking-tight max-w-3xl mx-auto leading-[1.08]">
             Thoughtful residential architecture and design begins here
           </h2>
-          <div className="parallax-wrap max-w-[380px] mx-auto aspect-[16/10] overflow-hidden bg-[#cfcdc9]">
+          <div className="parallax-wrap w-[378px] max-w-full h-[233px] mx-auto overflow-hidden bg-[#cfcdc9]">
             <img
               src="/assets/template-img-3.avif"
               alt="Residential architectural interior"
@@ -853,7 +866,7 @@ export default function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="px-4 py-20 border-t border-black/15">
+      <section className="px-4 py-20 md:py-24">
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-16">
             <div className="md:col-span-3">
@@ -864,7 +877,7 @@ export default function HomePage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#171715]" />
                 Testimonials
               </span>
-              <h2 className="text-2xl md:text-3xl font-medium leading-snug">
+              <h2 className="text-2xl md:text-[28px] font-medium leading-[1.25]">
                 These are a few words from the clients who live with the result
                 every day.
               </h2>
@@ -876,16 +889,16 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="reviews-grid grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="reviews-grid grid grid-cols-1 md:grid-cols-3 gap-8 md:px-16">
             {TESTIMONIALS.map((t) => (
               <div
                 key={t.name}
-                className="review-card space-y-5 border-t border-black/15 pt-8"
+                className="review-card space-y-5 pt-4"
               >
                 <img
                   src="/assets/quote.svg"
                   alt="Quote icon"
-                  className="w-10 h-10 opacity-80"
+                  className="w-10 h-10 opacity-85"
                 />
                 <div className="w-[211px] h-[264px] overflow-hidden bg-[#cfcdc9]">
                   <img
@@ -897,7 +910,7 @@ export default function HomePage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#7b7a73]">
                   {t.role}
                 </p>
-                <p className="text-lg font-medium leading-snug text-[#171715]">
+                <p className="text-lg font-normal leading-[1.35] text-[#171715]">
                   {t.quote}
                 </p>
                 <p className="text-sm font-medium text-[#4a4945]">{t.name}</p>
@@ -910,14 +923,14 @@ export default function HomePage() {
       {/* DUAL PARALLAX GALLERY STRIP */}
       <section className="images-split-layout px-4 py-20">
         <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div className="image-split-left md:col-span-4 aspect-[3/4.5] overflow-hidden bg-[#cfcdc9]">
+          <div className="image-split-left md:col-span-4 md:col-start-2 h-[650px] md:h-[846px] overflow-hidden bg-[#cfcdc9]">
             <img
               src="/assets/template-default-img-5.avif"
               alt="Architectural detail"
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="full-parallax-wrap md:col-span-7 md:col-start-6 aspect-[4/5] overflow-hidden bg-[#cfcdc9]">
+          <div className="full-parallax-wrap md:col-span-6 md:col-start-7 h-[750px] md:h-[1100px] overflow-hidden bg-[#cfcdc9]">
             <img
               src="/assets/template-img-3.avif"
               alt="Sunlit interior space"
@@ -927,68 +940,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* JOURNAL */}
-      <section className="px-4 py-20 md:py-28">
-        <div className="w-full">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-black/15 pb-6">
-            <h2 className="text-4xl md:text-6xl font-medium tracking-tight">
-              Journal
-            </h2>
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                href="/journal-category/project-stories"
-                className="font-mono text-xs uppercase tracking-[0.08em] hover:underline"
-              >
-                Project Stories
-              </Link>
-              <Link
-                href="/journal-category/design-insights"
-                className="font-mono text-xs uppercase tracking-[0.08em] hover:underline"
-              >
-                Design Insights
-              </Link>
-              <Link
-                href="/journal"
-                className="font-mono text-xs uppercase tracking-[0.08em] text-[#583939]"
-              >
-                Discover →
-              </Link>
-            </div>
+      {/* JOURNAL (Full-bleed stacked cards) */}
+      <section className="w-full pt-12">
+        <div className="px-4 flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-black/15">
+          <h2 className="text-4xl md:text-6xl font-medium tracking-tight">
+            Journal
+          </h2>
+          <div className="flex flex-wrap items-center gap-6">
+            <Link
+              href="/journal-category/project-stories"
+              className="font-mono text-xs uppercase tracking-[0.08em] hover:underline"
+            >
+              Project Stories
+            </Link>
+            <Link
+              href="/journal-category/design-insights"
+              className="font-mono text-xs uppercase tracking-[0.08em] hover:underline"
+            >
+              Design Insights
+            </Link>
+            <Link
+              href="/journal"
+              className="font-mono text-xs uppercase tracking-[0.08em] text-[#583939]"
+            >
+              Discover →
+            </Link>
           </div>
+        </div>
 
-          <div className="space-y-6">
-            {JOURNAL_POSTS.map((post) => (
-              <div
-                key={post.slug}
-                className="parallax-wrap relative w-full h-[62vh] min-h-[420px] overflow-hidden bg-[#171715]"
-              >
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="parallax-image w-full h-full object-cover brightness-[0.7]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        <div className="w-full">
+          {JOURNAL_POSTS.map((post) => (
+            <div
+              key={post.slug}
+              className="parallax-wrap relative w-full h-[88vh] min-h-[540px] overflow-hidden bg-[#171715]"
+            >
+              <img
+                src={post.image}
+                alt={post.title}
+                className="parallax-image w-full h-full object-cover brightness-[0.72]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
-                <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-[#f3f2ef]">
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div className="space-y-3 max-w-2xl">
-                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-white/75">
-                        {post.category}
-                      </span>
-                      <h3 className="text-2xl md:text-4xl font-medium leading-tight">
-                        {post.title}
-                      </h3>
-                    </div>
-                    <ActionButton
-                      href={`/journal/${post.slug}`}
-                      label="Read"
-                      variant="light"
-                    />
+              <div className="absolute inset-0 p-6 md:p-10 flex flex-col justify-end text-[#f3f2ef]">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                  <div className="space-y-3 max-w-2xl">
+                    <span className="font-mono text-xs uppercase tracking-[0.08em] text-white/75">
+                      {post.category}
+                    </span>
+                    <h3 className="text-2xl md:text-4xl font-medium leading-tight">
+                      {post.title}
+                    </h3>
                   </div>
+                  <ActionButton
+                    href={`/journal/${post.slug}`}
+                    label="Read"
+                    variant="light"
+                  />
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </section>
     </div>
