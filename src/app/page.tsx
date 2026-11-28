@@ -661,9 +661,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. SERVICES STICKY REVEAL + LIST */}
-      <section className="w-full">
-        <div className="section-reveal relative h-[180vh] bg-[#dcdad7] flex flex-col items-center">
+      {/* 8. SERVICES STICKY REVEAL + DARK SERVICES LIST (#2e2d2b) */}
+      <section className="w-full bg-[#2e2d2b] text-[#e6e5e2]">
+        <div className="section-reveal relative h-[180vh] bg-[#2e2d2b] flex flex-col items-center">
           <div className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
             <div className="section-reveal-image relative overflow-hidden bg-[#171715]">
               <img
@@ -700,24 +700,19 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="px-4 py-16 md:py-24">
-          <ul className="w-full divide-y divide-black/15 border-t border-b border-black/15">
+        <div className="w-full bg-[#2e2d2b]">
+          <ul className="w-full divide-y divide-white/12 border-t border-b border-white/12">
             {SERVICES.map((service) => (
               <li key={service.slug}>
                 <Link
                   href={`/service/${service.slug}`}
-                  className="group flex flex-col md:flex-row md:items-center justify-between py-6 md:py-7 px-2 hover:bg-[#cfcdc9]/45 transition-colors"
+                  className="group flex items-center justify-between h-[149px] px-6 md:px-[72px] text-[#ab9c9c] hover:text-[#f3f2ef] hover:bg-white/[0.03] transition-colors duration-300"
                 >
-                  <div className="flex items-baseline gap-8">
-                    <h3 className="text-2xl md:text-[34px] font-medium tracking-tight text-[#171715] group-hover:translate-x-2 transition-transform duration-300">
-                      {service.title}
-                    </h3>
-                    <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#7b7a73]">
-                      {service.metric}
-                    </span>
-                  </div>
-                  <span className="font-sans text-sm uppercase tracking-[0.04em] text-[#583939] mt-2 md:mt-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    {service.title} →
+                  <h3 className="text-base md:text-[17px] font-normal uppercase tracking-[0.02em] group-hover:translate-x-2 transition-transform duration-300">
+                    {service.title}
+                  </h3>
+                  <span className="font-mono text-xs uppercase tracking-[0.06em]">
+                    {service.metric}
                   </span>
                 </Link>
               </li>
@@ -726,7 +721,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. TRUSTED PARTNERSHIPS (Exact 3-col x 259px Halston grid) */}
+      {/* 9. TRUSTED PARTNERSHIPS (Exact 3-col x 259px Halston grid with bottom hairlines & mono names) */}
       <section className="px-4 py-20 md:py-28">
         <div className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mb-16">
@@ -759,15 +754,16 @@ export default function HomePage() {
                 className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center"
               >
                 <div
-                  className={`flex items-center justify-center h-[259px] ${
+                  className={`relative flex items-center justify-center h-[259px] ${
                     index === 1 ? "md:order-3" : "md:order-1"
                   }`}
                 >
                   <img
                     src={partner.logo}
                     alt={`${partner.name} logo`}
-                    className="h-11 w-auto opacity-85"
+                    className="h-11 w-auto opacity-90"
                   />
+                  <div className="absolute bottom-0 left-10 right-10 h-px bg-black/15" />
                 </div>
                 <div
                   className={`parallax-wrap h-[259px] overflow-hidden bg-[#cfcdc9] ${
@@ -781,13 +777,14 @@ export default function HomePage() {
                   />
                 </div>
                 <div
-                  className={`flex items-center justify-center h-[259px] px-6 ${
+                  className={`relative flex items-center justify-center h-[259px] px-6 ${
                     index === 1 ? "md:order-2" : "md:order-3"
                   }`}
                 >
-                  <span className="text-lg md:text-xl font-medium text-[#171715]">
+                  <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#171715]">
                     {partner.name}
                   </span>
+                  <div className="absolute bottom-0 left-10 right-10 h-px bg-black/15" />
                 </div>
               </div>
             ))}
@@ -889,16 +886,18 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="reviews-grid grid grid-cols-1 md:grid-cols-3 gap-8 md:px-16">
-            {TESTIMONIALS.map((t) => (
+          <div className="reviews-grid grid grid-cols-1 md:grid-cols-3 bg-[#e8e7e4] md:mx-16 mt-12">
+            {TESTIMONIALS.map((t, idx) => (
               <div
                 key={t.name}
-                className="review-card space-y-5 pt-4"
+                className={`review-card relative px-8 md:px-10 pb-12 pt-0 space-y-5 ${
+                  idx < 2 ? "md:border-r md:border-black/10" : ""
+                }`}
               >
                 <img
                   src="/assets/quote.svg"
                   alt="Quote icon"
-                  className="w-10 h-10 opacity-85"
+                  className="w-10 h-10 -mt-5 relative z-10"
                 />
                 <div className="w-[211px] h-[264px] overflow-hidden bg-[#cfcdc9]">
                   <img
@@ -907,13 +906,18 @@ export default function HomePage() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#7b7a73]">
-                  {t.role}
-                </p>
-                <p className="text-lg font-normal leading-[1.35] text-[#171715]">
+                <div>
+                  <span className="mono-badge">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#7b7a73]" />
+                    {t.role}
+                  </span>
+                </div>
+                <p className="text-[17px] font-normal leading-[1.35] text-[#171715]">
                   {t.quote}
                 </p>
-                <p className="text-sm font-medium text-[#4a4945]">{t.name}</p>
+                <p className="text-[15px] font-normal text-[#7b7a73]">
+                  {t.name}
+                </p>
               </div>
             ))}
           </div>
