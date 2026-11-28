@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+:root {
+  --bg-light-base: #dcdad7;
+  --bg-light-subtle: #e6e5e2;
+  --bg-light-strong: #cfcdc9;
+  --bg-dark-base: #2a2826;
+  --bg-dark-strong: #171715;
+  --bg-burgundy: #583939;
+  --bg-burgundy-dark: #2c1e1e;
+  --text-primary: #171715;
+  --text-secondary: #4a4945;
+  --text-muted: #7b7a73;
+  --text-inverse: #f3f2ef;
+  --border-subtle: rgba(153, 152, 143, 0.32);
+  --border-strong: rgba(23, 23, 21, 0.18);
+  --font-display: "General Sans", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@theme inline {
+  --color-stone-bg: var(--bg-light-base);
+  --color-stone-subtle: var(--bg-light-subtle);
+  --color-stone-strong: var(--bg-light-strong);
+  --color-charcoal: var(--bg-dark-strong);
+  --color-charcoal-soft: var(--bg-dark-base);
+  --color-burgundy: var(--bg-burgundy);
+  --color-burgundy-dark: var(--bg-burgundy-dark);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background-color: var(--bg-light-base);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-light-base);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+/* Mono micro-badge like [ • ACHIEVEMENTS ] and [ • QUOTE ] */
+.mono-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(23, 23, 21, 0.45);
+  border-radius: 2px;
+}
+
+.mono-badge-dark {
+  border-color: rgba(243, 242, 239, 0.35);
+  color: var(--text-inverse);
+}
+
+/* Large Action Button with dual-text hover slide & plus->arrow icon swap */
+.action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+  min-width: 160px;
+  height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid #2e2e2b;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  overflow: hidden;
+  transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.action-btn:hover {
+  background-color: var(--bg-dark-strong);
+  color: var(--text-inverse);
+  border-color: var(--bg-dark-strong);
+}
+
+.action-btn-light {
+  border-color: rgba(243, 242, 239, 0.35);
+  color: var(--text-inverse);
+}
+
+.action-btn-light:hover {
+  background-color: var(--text-inverse);
+  color: var(--bg-dark-strong);
+  border-color: var(--text-inverse);
+}
+
+.action-btn .btn-text-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 1.1em;
+  line-height: 1.1em;
+}
+
+.action-btn .btn-text-primary,
+.action-btn .btn-text-secondary {
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.action-btn .btn-text-secondary {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+
+.action-btn:hover .btn-text-primary {
+  transform: translateY(-100%);
+}
+
+.action-btn:hover .btn-text-secondary {
+  transform: translateY(-100%);
+}
+
+.action-btn .btn-icon-wrap {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn .btn-icon-1,
+.action-btn .btn-icon-2 {
+  position: absolute;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.action-btn .btn-icon-2 {
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+.action-btn:hover .btn-icon-1 {
+  transform: translateX(120%);
+  opacity: 0;
+}
+
+.action-btn:hover .btn-icon-2 {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
